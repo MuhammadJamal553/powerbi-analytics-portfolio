@@ -11,4 +11,5 @@ A collection of end-to-end Business Intelligence dashboards built using **Micros
 ---
 
 ### Featured Preview: 01 - Retail Sales & Profitability Dashboard
-![Retail Sales Dashboard](01-retail-sales-profitability/dashboard-overview.png)
+![Retail Sales Dashboard](01-retail-sales-profitability/images/01-dashboard-overview.png)
+

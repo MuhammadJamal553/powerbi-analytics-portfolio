@@ -2,50 +2,49 @@
 
 An evolving portfolio of end-to-end Business Intelligence and Data Analytics projects developed using **Microsoft Power BI, Power Query (M), DAX, and Excel**.
 
-This repository documents my practical learning and project development journey, with each project focusing on a real-world business scenario, from raw data preparation and data modeling to interactive dashboards, analytical insights, and business recommendations.
+This repository showcases practical experience in transforming raw business datasets into meaningful insights through data cleaning, ETL processes, data modeling, DAX calculations, and interactive dashboard development.
 
-The portfolio currently contains two completed projects covering **Retail Sales Analytics** and **Operational Logistics & Supply Chain Analytics**.
-
----
+Each project focuses on a different business domain, demonstrating how data analytics can support business performance monitoring, operational efficiency, and informed decision-making.
 
 ## 📌 Portfolio Overview
 
-| Project | Business Domain | Primary Focus | Status |
+| # | Project | Business Domain | Status |
 |---|---|---|---|
-| 01 – Retail Sales & Profitability | Retail & Sales Analytics | Revenue, Profitability, Products & Regional Performance | ✅ Completed |
-| 02 – Logistics & Delivery SLA Tracker | Supply Chain & Operations | Shipment Performance, Delivery Delays & SLA Monitoring | ✅ Completed |
+| 01 | [Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/) | Retail & Sales Analytics | ✅ Completed |
+| 02 | [Operational Logistics & Delivery SLA Tracker](./02-logistics-sla-tracker/) | Supply Chain & Operations Analytics | ✅ Completed |
 
-### Technologies & Tools
+## 🛠️ Technologies & Tools
 
-- **Microsoft Power BI Desktop** – Interactive dashboards and business intelligence reporting.
-- **Power Query (M)** – Data cleaning, transformation, and ETL.
-- **DAX** – Business calculations, KPI development, ranking, and analytical measures.
-- **Data Modeling** – Relationships, fact tables, dimension tables, and star schema.
-- **Excel / CSV** – Source datasets and data preparation.
-- **Git & GitHub** – Project version control and documentation.
+| Technology | Application |
+|---|---|
+| Microsoft Power BI | Interactive dashboards and business intelligence |
+| Power Query (M) | Data cleaning, transformation, and ETL |
+| DAX | KPIs, business calculations, filtering, and ranking |
+| Data Modeling | Star schema, fact tables, and dimension tables |
+| Excel / CSV | Source datasets and data preparation |
+| Git & GitHub | Version control and project documentation |
 
 ---
 
-# 🚀 Projects
-
-## 01. Retail Sales & Profitability Dashboard
+# 🚀 PROJECT 01 — Retail Sales & Profitability Dashboard
 
 **Business Domain:** Retail & Sales Analytics
 
-**Project Folder:** [`01-retail-sales-profitability`](./01-retail-sales-profitability/images/01-dashboard-overview.png)
+**Tools:** Power BI Desktop, Power Query, DAX, CSV
 
-An end-to-end retail analytics solution developed using Power BI to analyze multi-year sales performance, profitability, customer activity, regional performance, and product contribution.
+**Project Folder:** [01-retail-sales-profitability](./01-retail-sales-profitability/)
 
-### Business Objectives
+## 📊 Dashboard Preview
 
-- Monitor overall sales and profit performance.
-- Evaluate profit margins across product categories.
-- Identify high-performing and loss-making regions.
-- Analyze monthly sales and profit trends.
-- Identify top-performing products.
-- Support business decisions through interactive reporting.
+![Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/dashboard-overview.png)
 
-### Key Business Metrics
+## Project Overview
+
+An end-to-end Business Intelligence dashboard built in Microsoft Power BI to analyze multi-year retail sales, profit margins, regional performance, product profitability, and customer activity.
+
+The objective was to transform raw Superstore transactional data into an interactive dashboard that provides a clear overview of business performance and helps identify profitable and underperforming areas.
+
+## Key Business Metrics
 
 | KPI | Result |
 |---|---:|
@@ -55,63 +54,66 @@ An end-to-end retail analytics solution developed using Power BI to analyze mult
 | Total Orders | 5,009 |
 | Unique Customers | 793 |
 
-### Technical Implementation
+## Technical Implementation
 
-**Data Transformation**
-- Cleaned and standardized raw Superstore CSV data.
-- Standardized date formats and currency data types.
+### 1. Data Cleaning & Transformation
+- Imported and prepared raw Superstore CSV data.
+- Standardized date formats.
+- Verified currency data types.
 - Structured transactional data for reporting.
 
-**DAX Measures**
-- Total Sales
-- Total Profit
-- Profit Margin %
-- Total Orders
-- Total Customers
+### 2. DAX Measures
 
-**Dashboard Features**
+Developed the following business measures:
+
+```dax
+Total Sales = SUM(Orders[Sales])
+
+Total Profit = SUM(Orders[Profit])
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+Total Orders =
+DISTINCTCOUNT(Orders[Order ID])
+
+Total Customers =
+DISTINCTCOUNT(Orders[Customer ID])
+```
+
+### 3. Dashboard Features
 - Executive KPI cards.
-- Regional profitability map with conditional formatting.
+- Regional profitability map with conditional red-to-green formatting.
 - Monthly sales and profit trend analysis.
 - Dynamic Top-10 product ranking.
 - Interactive Segment, Region, Category, and Year slicers.
 
-### Key Business Insights
+## Key Business Insights
 
-- Technology and Office Supplies contribute strongly to profitability.
+- Technology and Office Supplies generate strong profitability.
 - Certain Furniture subcategories generate high revenue but relatively low or negative profit.
 - West and East regions lead overall profitability.
-- Discounting in certain Central region states, including Texas and Ohio, is associated with negative margins.
+- Heavily discounted states in the Central region, including Texas and Ohio, show negative net margins.
 
-### Dashboard Preview
-
-![Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/dashboard-overview.png)
-
-**Detailed Documentation:** [View Retail Sales Project](./01-retail-sales-profitability/README.md)
+**Detailed Documentation:** [View Day 1 Project README](./01-retail-sales-profitability/README.md)
 
 ---
 
-## 02. Operational Logistics & Delivery SLA Tracker
+# 🚀 PROJECT 02 — Operational Logistics & Delivery SLA Tracker
 
 **Business Domain:** Supply Chain & Operations Analytics
 
-**Project Folder:** [`02-logistics-sla-tracker`](./02-logistics-sla-tracker/)
+**Tools:** Power BI Desktop, Power Query (M), DAX, Star Schema Data Modeling
 
-An end-to-end operational logistics and supply chain analytics dashboard built using Power BI to monitor shipment volumes, on-time delivery performance, shipping efficiency, and regional delivery bottlenecks.
+**Project Folder:** [02-logistics-sla-tracker](./02-logistics-sla-tracker/)
 
-The project analyzes **180,519 shipments across 53K+ orders**, helping operations teams identify delivery delays and investigate the underlying causes of SLA performance issues.
+## Project Overview
 
-### Business Objectives
+An end-to-end Operational Logistics and Supply Chain SLA Dashboard developed using Power BI to monitor shipment volumes, delivery performance, shipping mode efficiency, and regional delivery bottlenecks.
 
-- Monitor overall shipment volumes and delivery performance.
-- Measure On-Time Delivery (OTD) rates.
-- Identify late shipments and delivery bottlenecks.
-- Compare shipping mode performance.
-- Rank regions based on delivery delays.
-- Investigate country- and category-level SLA performance.
-- Support operational decisions through drill-through analysis.
+The project analyzes **180,519 shipments across 53K+ orders**, providing operational visibility into delivery delays and helping identify regions that require performance improvements.
 
-### Key Operational Metrics
+## Key Operational Metrics
 
 | KPI | Result |
 |---|---:|
@@ -122,59 +124,72 @@ The project analyzes **180,519 shipments across 53K+ orders**, helping operation
 | Central America Delay Contribution | 15.7% |
 | Western Europe Delay Contribution | 15.3% |
 
-### Technical Implementation
+## 📸 Dashboard Previews
 
-**ETL & Data Modeling**
-- Cleaned and standardized raw supply chain transactional records.
-- Performed Power Query data profiling.
-- Created a custom Shipping Variance column to identify early and delayed shipments.
-- Developed a Star Schema data model.
-- Connected a dynamic DAX Dim_Date table to Fact_Shipments through an active one-to-many relationship.
-
-**Advanced DAX**
-- Used `CALCULATE` and `IN` to isolate late shipments.
-- Developed On-Time Delivery percentage calculations.
-- Implemented `RANKX` and `ALL` for dynamic regional delay rankings.
-- Calculated each region's contribution to total delivery delays.
-
-**Dashboard & Interactive Features**
-- Executive Logistics Overview.
-- Regional Bottleneck Analysis.
-- Category-Level SLA Breakdown.
-- Year and Order Region slicers.
-- Conditional data bars for regional performance.
-- Interactive Region Drill-Through page.
-- Country- and category-level operational investigation.
-
-### Dashboard Previews
-
-**1. Executive Logistics Overview**
+### 1. Executive Logistics Overview
 
 ![Executive Logistics Overview](./02-logistics-sla-tracker/images/04-dashboard-page1-overview.png)
 
-**2. Regional Bottlenecks & Category SLA Breakdown**
+### 2. Regional Bottlenecks & Category SLA Breakdown
 
 ![Regional Bottleneck Analysis](./02-logistics-sla-tracker/images/05-dashboard-page2-bottlenecks.png)
 
-**3. Region Drill-Through Analysis**
+### 3. Region Drill-Through Analysis
 
 ![Region Drillthrough](./02-logistics-sla-tracker/images/06-dashboard-page3-drillthrough.png)
 
-### Data Modeling & ETL
+## 🏗️ Data Modeling & ETL
 
-| Star Schema Data Model | Power Query ETL |
+The project implements a Star Schema data model and Power Query ETL workflow to organize shipment records and support reliable operational reporting.
+
+| Star Schema Data Model | Power Query ETL Pipeline |
 |---|---|
 | ![Star Schema](./02-logistics-sla-tracker/images/01-star-schema-data-model.png) | ![Power Query ETL](./02-logistics-sla-tracker/images/02-power-query-etl-steps.png) |
 
-### Key Operational Insights
+## Technical Implementation
+
+### 1. ETL & Data Modeling
+- Cleaned and standardized raw transactional supply chain records.
+- Used Power Query column profiling to validate data quality.
+- Created a custom Shipping Variance calculated column:
+
+```text
+Shipping Variance =
+Actual Ship Days - Scheduled Ship Days
+```
+
+- Developed a Star Schema data model.
+- Created a dynamic DAX `Dim_Date` table.
+- Connected `Dim_Date` to `Fact_Shipments` through an active one-to-many, single-direction relationship.
+
+### 2. Intermediate & Advanced DAX
+
+Implemented DAX techniques including:
+
+- `CALCULATE` and `IN` for identifying late shipments.
+- On-Time Delivery percentage calculations.
+- `RANKX` and `ALL` for dynamic regional delay rankings.
+- Percentage contribution of each region to total delivery delays.
+
+### 3. Interactive Dashboard Features
+- Executive Logistics Overview.
+- Regional Bottleneck Analysis.
+- Category-Level SLA Breakdown.
+- Year button slicers.
+- Order Region list slicers.
+- Conditional data bars.
+- Interactive Region Drill-Through page.
+- Country- and category-level investigation.
+
+## Key Operational Insights
 
 - Overall On-Time Delivery stands at 40.9%, with 98,977 late shipments.
-- Central America contributes 15.7% of total delays, ranking first among the analyzed regions.
-- Western Europe contributes 15.3%, ranking second.
+- Central America ranks first among regional bottlenecks, contributing 15.7% of total delays.
+- Western Europe ranks second, contributing 15.3%.
 - Together, these two regions account for 31.0% of total delivery delays.
-- Standard Class handles the highest shipment volume, while First Class experiences significant SLA misses due to tight scheduled delivery windows.
+- Standard Class handles the highest shipment volume, while First Class exhibits significant SLA misses due to tight scheduled delivery windows.
 
-**Detailed Documentation:** [View Logistics SLA Tracker Project](./02-logistics-sla-tracker/README.md)
+**Detailed Documentation:** [View Day 2 Project README](./02-logistics-sla-tracker/README.md)
 
 ---
 
@@ -182,22 +197,20 @@ The project analyzes **180,519 shipments across 53K+ orders**, helping operation
 
 These projects demonstrate practical experience in the following areas:
 
-| Skill Category | Technologies / Techniques |
+| Skill Category | Skills & Techniques |
 |---|---|
 | Business Intelligence | Microsoft Power BI |
-| Data Cleaning | Power Query |
-| ETL | Power Query M |
-| Data Modeling | Star Schema, Fact & Dimension Tables |
+| Data Transformation | Power Query, Power Query M |
+| ETL | Data profiling, cleaning, standardization |
 | DAX | SUM, DIVIDE, DISTINCTCOUNT, CALCULATE, IN, RANKX, ALL |
-| KPI Development | Sales, Profit, Profit Margin, OTD |
+| Data Modeling | Star Schema, Fact Tables, Dimension Tables |
+| KPI Development | Sales, Profit, Profit Margin, On-Time Delivery |
 | Data Visualization | KPI Cards, Maps, Trend Charts, Conditional Formatting |
 | Interactive Reporting | Slicers, Dynamic Ranking, Drill-Through |
-| Business Analysis | Retail Profitability & Supply Chain Operations |
+| Business Analysis | Retail Profitability, Logistics & Supply Chain Analytics |
 | Version Control | Git & GitHub |
 
----
-
-# 📂 Repository Structure
+## 📂 Repository Structure
 
 ```text
 powerbi-analytics-portfolio/
@@ -218,39 +231,36 @@ powerbi-analytics-portfolio/
 └── README.md
 ```
 
-*The folder structure above highlights the documented project files and previews.*
-
 ---
 
-# 🎯 Portfolio Development Roadmap
+# 🎯 Future Development Roadmap
 
-This is an evolving portfolio. Additional projects will be added as I continue developing my Business Intelligence and Data Analytics skills.
+This repository is continuously evolving as I expand my practical knowledge and build additional Business Intelligence projects.
 
-Future areas of development:
+Planned areas of development include:
 
-- Advanced DAX and time intelligence.
+- Advanced DAX and Time Intelligence.
 - SQL integration with Power BI.
-- Advanced data modeling.
+- Advanced data modeling and optimization.
 - Financial and business performance dashboards.
-- Power BI Service and report deployment.
+- Power BI Service and cloud-based reporting.
 - Automated data refresh and reporting workflows.
+- Additional real-world business analytics projects.
 
 ---
 
-## 👨‍💻 About
+# 👨‍💻 About
 
-I am continuously developing my practical skills in Business Intelligence, Data Analytics, and data-driven problem-solving.
+I am continuously developing my technical skills in Business Intelligence, Data Analytics, and data-driven problem-solving.
 
-My focus is on building complete analytics solutions that transform raw business data into meaningful insights, interactive dashboards, and actionable recommendations.
+My focus is on building end-to-end analytics solutions that transform raw business data into meaningful insights, interactive dashboards, and actionable business recommendations.
 
 **Core Focus:** Power BI | Data Analytics | DAX | Power Query | Business Intelligence
-
----
 
 ## 📬 Connect
 
 - **GitHub:** [MuhammadJamal553](https://github.com/MuhammadJamal553)
-- **Repository:** [Power BI Analytics Portfolio](https://github.com/MuhammadJamal553/powerbi-analytics-portfolio)
+- **Portfolio Repository:** [Power BI Analytics Portfolio](https://github.com/MuhammadJamal553/powerbi-analytics-portfolio)
 
 ---
 

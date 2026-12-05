@@ -32,7 +32,7 @@ The portfolio currently contains two completed projects covering **Retail Sales 
 
 **Business Domain:** Retail & Sales Analytics
 
-**Project Folder:** [`01-retail-sales-profitability`](./01-retail-sales-profitability/)
+**Project Folder:** [`01-retail-sales-profitability`](./01-retail-sales-profitability/images/01-dashboard-overview.png)
 
 An end-to-end retail analytics solution developed using Power BI to analyze multi-year sales performance, profitability, customer activity, regional performance, and product contribution.
 

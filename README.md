@@ -36,7 +36,7 @@ Each project focuses on a different business domain, demonstrating how data anal
 
 ## 📊 Dashboard Preview
 
-![Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/dashboard-overview.png)
+![Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/images/01-dashboard-overview.png)
 
 ## Project Overview
 

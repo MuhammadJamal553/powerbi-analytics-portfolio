@@ -1,47 +1,178 @@
-# Operational Logistics & Delivery SLA Tracker (Power BI)
+# 🚚 Operational Logistics & Delivery SLA Tracker
 
-## 📌 Project Overview
-An end-to-end **Operational Logistics & Supply Chain SLA Dashboard** built in Power BI to monitor shipment volumes, on-time delivery (OTD) rates, shipping mode efficiency, and regional delivery bottlenecks across **180,519 shipments** (`53K+` orders).
+An end-to-end **Operational Logistics & Supply Chain Analytics Dashboard** developed using Microsoft Power BI, Power Query (M), and DAX.
 
-Designed for **Operations Data Coordinator, MIS Executive, and BI Analyst** workflows, this multi-page report enables leadership to identify high-delay regions and drill down into country- and category-level root causes.
+The project analyzes **180,519 shipments across 53K+ orders**, focusing on shipment performance, On-Time Delivery (OTD), delivery delays, shipping efficiency, and regional operational bottlenecks.
 
----
+The dashboard is designed to help operations teams and business stakeholders monitor SLA performance, identify problematic regions, and investigate delivery issues through interactive reporting.
 
-## 🛠️ Technical Stack & Skills Demonstrated
-* **ETL & Data Modeling (Power Query M & Star Schema):**
-  * Cleaned and standardized raw transactional supply chain records (`100% Valid` column profiling).
-  * Engineered a custom `Shipping Variance` column (`[Actual Ship Days] - [Scheduled Ship Days]`) to quantify early vs. delayed deliveries.
-  * Modeled a **Star Schema** connecting a dynamic DAX `Dim_Date` table to `Fact_Shipments` via an active `1:*` single-direction relationship.
-* **Intermediate & Advanced DAX:**
-  * **Filter Context (`CALCULATE` & `IN`):** Isolated late shipments (`98,977`) and calculated `On-Time Delivery %` (`40.9%`).
-  * **Window & Ranking Functions (`RANKX` & `ALL`):** Dynamically ranked 23 global shipping regions by delay volume (`Region Delay Rank`) and computed each region's share of company-wide delays (`% of Total Delays`).
-* **Interactive Report UX:**
-  * Built modern **Button Slicers** (`Year`) and **List Slicers** (`Order Region`).
-  * Added **Conditional Data Bars** to highlight top bottleneck regions (`Central America` at `15.7%` and `Western Europe` at `15.3%` of all delays).
-  * Configured a **Drill-Through Page (`Region Drillthrough`)** allowing users to right-click any region to inspect country- and category-level SLA metrics.
+## 📌 Business Objectives
 
----
+- Monitor total shipment volumes and delivery performance.
+- Measure On-Time Delivery (OTD) rates.
+- Identify late shipments and operational bottlenecks.
+- Compare shipping mode performance.
+- Rank global regions by delivery delays.
+- Investigate country- and category-level SLA performance.
+- Enable detailed operational analysis through drill-through reporting.
+
+## 📊 Key Operational Metrics
+
+| KPI | Result |
+|---|---:|
+| Total Shipments | 180,519 |
+| Total Orders | 53K+ |
+| Late Shipments | 98,977 |
+| On-Time Delivery Rate | 40.9% |
+| Central America Share of Delays | 15.7% |
+| Western Europe Share of Delays | 15.3% |
+
+## 🛠️ Technical Implementation
+
+### 1. Data Cleaning & ETL — Power Query
+
+- Imported raw supply chain transactional records.
+- Cleaned and standardized source data.
+- Performed column profiling to validate data quality.
+- Engineered a custom Shipping Variance column.
+
+**Shipping Variance:**
+
+```text
+Shipping Variance =
+Actual Ship Days - Scheduled Ship Days
+```
+
+This calculation identifies whether a shipment was delivered earlier or later than its scheduled delivery duration.
+
+### 2. Data Modeling — Star Schema
+
+Developed a Star Schema connecting the shipment fact table with a dynamic date dimension.
+
+**Data Model Components:**
+- `Fact_Shipments` — shipment-level transactional data.
+- `Dim_Date` — dynamic date dimension.
+- Active one-to-many relationship.
+- Single-direction filtering.
+
+### 3. DAX & Analytical Measures
+
+Applied intermediate and advanced DAX functions for operational analysis.
+
+**Key techniques:**
+
+- `CALCULATE` and `IN` — isolate late shipments.
+- `RANKX` and `ALL` — dynamically rank global shipping regions.
+- Percentage calculations — measure regional contribution to overall delays.
+- OTD calculations — evaluate delivery reliability.
+
+**Key Measures Developed:**
+- Total Shipments
+- Late Shipments
+- On-Time Delivery %
+- Region Delay Rank
+- % of Total Delays
 
 ## 📸 Dashboard & Architecture Previews
 
 ### 1. Executive Logistics Overview
-![Executive Overview](images/04-dashboard-page1-overview.png)
+
+Provides a high-level overview of shipment volumes, delivery performance, and operational KPIs.
+
+![Executive Logistics Overview](images/04-dashboard-page1-overview.png)
 
 ### 2. Regional Bottlenecks & Category SLA Breakdown
-![Bottleneck Analysis](images/05-dashboard-page2-bottlenecks.png)
 
-### 3. Region Drill-Through Deep Dive
+Highlights regions contributing the highest proportion of delivery delays and enables category-level comparisons.
+
+![Regional Bottlenecks](images/05-dashboard-page2-bottlenecks.png)
+
+### 3. Region Drill-Through Analysis
+
+Allows users to investigate individual regions and explore country- and category-level SLA performance.
+
 ![Region Drillthrough](images/06-dashboard-page3-drillthrough.png)
 
-### 4. Star Schema Data Model & Power Query ETL
+### 4. Data Model & Power Query ETL
 
 | Star Schema Data Model | Power Query ETL Pipeline |
-| :---: | :---: |
-| ![Data Model](images/01-star-schema-data-model.png) | ![Power Query](images/02-power-query-etl-steps.png) |
+|---|---|
+| ![Star Schema](images/01-star-schema-data-model.png) | ![Power Query ETL](images/02-power-query-etl-steps.png) |
+
+## 🎛️ Interactive Dashboard Features
+
+- Year button slicer.
+- Order Region list slicer.
+- Conditional data bars for regional delay contributions.
+- Interactive Region Drill-Through page.
+- Country- and category-level investigation.
+- Dynamic regional delay rankings.
+
+## 🔍 Key Operational Insights
+
+### Overall SLA Performance
+
+Across 180,519 shipments, the On-Time Delivery rate stands at 40.9%, with 98,977 late shipments.
+
+### Regional Bottlenecks
+
+Central America contributes 15.7% of all delays, ranking first among the analyzed regions.
+
+Western Europe contributes 15.3%, ranking second.
+
+Together, these regions account for 31.0% of total delivery delays.
+
+### Shipping Mode Performance
+
+Standard Class handles the highest shipment volume, whereas First Class experiences significant SLA misses due to tighter scheduled delivery windows.
+
+## 💡 Business Value
+
+This dashboard helps operations teams:
+
+- Identify regions requiring operational improvement.
+- Monitor delivery reliability.
+- Investigate shipment delays.
+- Compare shipping mode performance.
+- Prioritize corrective actions using regional delay contributions.
+- Support supply chain and logistics decision-making.
+
+## 🧰 Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Microsoft Power BI | Interactive dashboards and reporting |
+| Power Query (M) | Data cleaning and ETL |
+| DAX | Operational KPI calculations |
+| Star Schema | Data modeling |
+| CSV / Source Data | Transactional shipment records |
+
+## 📂 Project Structure
+
+```text
+02-logistics-sla-tracker/
+│
+├── README.md
+│
+└── images/
+    ├── 01-star-schema-data-model.png
+    ├── 02-power-query-etl-steps.png
+    ├── 04-dashboard-page1-overview.png
+    ├── 05-dashboard-page2-bottlenecks.png
+    └── 06-dashboard-page3-drillthrough.png
+```
+
+## ▶️ How to Explore
+
+1. Review the dashboard screenshots and data-model documentation.
+2. Download the Power BI `.pbix` report if included.
+3. Open it using Microsoft Power BI Desktop.
+4. Use the slicers and drill-through features to investigate delivery performance.
+
+**Note:** GitHub cannot render `.pbix` files directly in the browser.
 
 ---
 
-## 🔍 Key Operational Insights
-* **Overall SLA Performance:** Across **180,519 shipments**, the overall **On-Time Delivery (OTD) rate stands at 40.9%**, with **98,977 late shipments**.
-* **Top Regional Bottlenecks:** **Central America** (`Rank #1`, `15.7%` of all delays) and **Western Europe** (`Rank #2`, `15.3%` of all delays) together account for **31.0%** of total late deliveries.
-* **Shipping Mode Impact:** *Standard Class* handles the highest volume of shipments, whereas *First Class* exhibits severe SLA misses due to tight scheduled delivery windows.
+**Project:** Operational Logistics & Delivery SLA Tracker
+
+**Focus:** Power BI | Power Query | DAX | Star Schema | Supply Chain Analytics | SLA Monitoring

@@ -119,7 +119,8 @@ powerbi-analytics-portfolio/
 │
 ├── 01-retail-sales-profitability/
 │   ├── README.md
-│   └── dashboard-overview.png
+│   └── images/
+│       └── 01-dashboard-overview.png
 │
 ├── 02-logistics-sla-tracker/
 │   ├── README.md

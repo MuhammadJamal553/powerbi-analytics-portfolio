@@ -1,28 +1,29 @@
 # 📊 Power BI & Business Intelligence Analytics Portfolio
 
-An evolving portfolio of end-to-end Business Intelligence and Data Analytics projects developed using **Microsoft Power BI, Power Query (M), DAX, and Excel**.
+An evolving portfolio of end-to-end **Business Intelligence and Data Analytics projects** developed using Microsoft Power BI, Power Query (M), DAX, and Excel.
 
-This repository documents my practical learning and project development journey, with each project focusing on a real-world business scenario, from raw data preparation and data modeling to interactive dashboards, analytical insights, and business recommendations.
+This repository showcases practical experience in transforming raw datasets into meaningful business insights through data cleaning, ETL, data modeling, advanced DAX calculations, and interactive dashboards.
 
-The portfolio currently contains two completed projects covering **Retail Sales Analytics** and **Operational Logistics & Supply Chain Analytics**.
+The portfolio currently features **three completed projects** covering Retail Analytics, Logistics & Supply Chain Operations, and Financial Performance Analytics.
 
 ---
 
 ## 📌 Portfolio Overview
 
-| Project | Business Domain | Primary Focus | Status |
+| # | Project | Business Domain | Status |
 |---|---|---|---|
-| 01 – Retail Sales & Profitability | Retail & Sales Analytics | Revenue, Profitability, Products & Regional Performance | ✅ Completed |
-| 02 – Logistics & Delivery SLA Tracker | Supply Chain & Operations | Shipment Performance, Delivery Delays & SLA Monitoring | ✅ Completed |
+| 01 | [Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/) | Retail & Sales Analytics | ✅ Completed |
+| 02 | [Logistics & Delivery SLA Tracker](./02-logistics-sla-tracker/) | Supply Chain & Operations | ✅ Completed |
+| 03 | [Financial Variance Analytics Dashboard](./03-financial-variance-analytics/) | Financial & Business Analytics | ✅ Completed |
 
-### Technologies & Tools
+## 🛠️ Technologies & Tools
 
-- **Microsoft Power BI Desktop** – Interactive dashboards and business intelligence reporting.
+- **Microsoft Power BI Desktop** – Interactive dashboards and BI reporting.
 - **Power Query (M)** – Data cleaning, transformation, and ETL.
-- **DAX** – Business calculations, KPI development, ranking, and analytical measures.
-- **Data Modeling** – Relationships, fact tables, dimension tables, and star schema.
-- **Excel / CSV** – Source datasets and data preparation.
-- **Git & GitHub** – Project version control and documentation.
+- **DAX** – Business calculations, KPI development, time intelligence, and analytical measures.
+- **Data Modeling** – Star Schema, relationships, fact tables, and dimension tables.
+- **Excel / CSV** – Data sources and preparation.
+- **Git & GitHub** – Version control and project documentation.
 
 ---
 
@@ -83,7 +84,7 @@ An end-to-end retail analytics solution developed using Power BI to analyze mult
 - West and East regions lead overall profitability.
 - Discounting in certain Central region states, including Texas and Ohio, is associated with negative margins.
 
-### Dashboard Preview
+### 📸 Dashboard Preview
 
 ![Retail Sales & Profitability Dashboard](./01-retail-sales-profitability/images/01-dashboard-overview.png)
 
@@ -146,7 +147,7 @@ The project analyzes **180,519 shipments across 53K+ orders**, helping operation
 - Interactive Region Drill-Through page.
 - Country- and category-level operational investigation.
 
-### Dashboard Previews
+### 📸 Dashboard Previews
 
 **1. Executive Logistics Overview**
 
@@ -166,60 +167,97 @@ The project analyzes **180,519 shipments across 53K+ orders**, helping operation
 |---|---|
 | ![Star Schema](./02-logistics-sla-tracker/images/01-star-schema-data-model.png) | ![Power Query ETL](./02-logistics-sla-tracker/images/02-power-query-etl-steps.png) |
 
-## 📌 Project Overview
-An interactive **Financial Performance & Variance Analytics Dashboard** built in Power BI to evaluate multi-year revenue (`$92.31M` in 2014), net profit (`$13.02M`), profit margins (`14.10%`), and year-over-year growth (`+249.46%` YoY) across customer segments, products, and global markets.
-
-Designed for **BI Analyst, Financial Data Analyst, and MIS Executive** workflows, this report demonstrates advanced Time Intelligence DAX, custom report page tooltips, and interactive bookmark view switching.
-
----
-
-## 🛠️ Technical Stack & Skills Demonstrated
-* **ETL & Data Modeling (Power Query M & Star Schema):**
-  * Cleaned and trimmed text fields (`Month Name`) and standardized currency and date data types in Power Query.
-  * Modeled a **Star Schema** linking a dynamic DAX `Dim_Date` table (with chronological `Month Number` sorting) to `Fact_Financials` via an active `1:*` single-direction relationship.
-* **Time Intelligence DAX:**
-  * **`SAMEPERIODLASTYEAR`:** Calculated Prior Year Revenue (`PY Revenue = $26.42M`) dynamically across selected years and countries.
-  * **YoY Variance Analysis:** Computed `YoY Revenue Growth %` (`+249.46%`) and `Net Profit Margin %` (`14.10%`) using `DIVIDE` and `CALCULATE`.
-* **Advanced Report UX & Interactivity:**
-  * **Bookmark Navigator (`Table View` vs. `Chart View`):** Built custom bookmarks and selection states allowing executives to toggle seamlessly between a detailed Segment financial matrix and a Discount Band profitability chart.
-  * **Custom Report Page Tooltip (`Product Tooltip`):** Configured a dynamic hover tooltip displaying country-level net profit breakdowns (`Canada`, `USA`, `Mexico`, `France`, `Germany`) for any selected product.
-
----
-
-## 📸 Dashboard & Feature Previews
-
-### 1. Executive Financial Summary — Table View (Bookmark State 1)
-![Table View](./03-financial-variance-analytics/images/03-dashboard-matrix-view.png)
-
-### 2. Discount Band Profitability — Chart View (Bookmark State 2)
-![Chart View](./03-financial-variance-analytics/images/04-dashboard-chart-view.png)
-
-### 3. Custom Report Page Tooltip (Product Hover Breakdown)
-![Custom Tooltip](./03-financial-variance-analytics/images/05-custom-report-tooltip.png)
-
----
-
-## 🔍 Key Financial Insights
-* **Strong Top-Line Expansion:** Total revenue reached **$92.31M** in 2014 compared to **$26.42M** in 2013 (**+249.46% YoY growth**), maintaining a healthy **14.10% net profit margin**.
-* **Segment Margin Divergence:** *Channel Partners* achieved the highest profitability margin (**73.22%**), whereas the *Enterprise* segment generated **$15.56M** in revenue but posted a negative net margin (**-2.70%**) due to high COGS.
-* **Product & Discount Impact:** *Paseo* leads all product lines in net profit, while *Low* and *Medium* discount bands generate significantly higher net profit than heavy discounting.
-
-
-### Key Operational Insights
+### Key Business Insights
 
 - Overall On-Time Delivery stands at 40.9%, with 98,977 late shipments.
-- Central America contributes 15.7% of total delays, ranking first among the analyzed regions.
-- Western Europe contributes 15.3%, ranking second.
-- Together, these two regions account for 31.0% of total delivery delays.
-- Standard Class handles the highest shipment volume, while First Class experiences significant SLA misses due to tight scheduled delivery windows.
+- Central America contributes 15.7% of total delays.
+- Western Europe contributes 15.3%.
+- Together, these two regions account for 31% of total delivery delays.
+- Standard Class handles the highest shipment volume, while First Class experiences significant SLA misses.
 
 **Detailed Documentation:** [View Logistics SLA Tracker Project](./02-logistics-sla-tracker/README.md)
 
 ---
 
-# 🧠 Skills Demonstrated Across Projects
+## 03. Financial Performance & Variance Analytics Dashboard
 
-These projects demonstrate practical experience in the following areas:
+**Business Domain:** Financial & Business Analytics
+
+**Project Folder:** [`03-financial-variance-analytics`](./03-financial-variance-analytics/)
+
+An interactive Financial Performance & Variance Analytics Dashboard built in Power BI to evaluate multi-year revenue, net profit, profitability margins, and year-over-year growth across customer segments, products, and global markets.
+
+Designed around BI Analyst, Financial Data Analyst, and MIS Executive reporting workflows, this project demonstrates advanced Time Intelligence DAX, custom report page tooltips, and interactive bookmark-based view switching.
+
+### Business Objectives
+
+- Monitor financial performance across multiple years.
+- Analyze revenue and net profit trends.
+- Evaluate year-over-year revenue growth.
+- Compare profitability across customer segments.
+- Analyze product-level financial performance.
+- Evaluate discount band profitability.
+- Enable interactive financial reporting through bookmarks and custom tooltips.
+
+### Key Financial Metrics
+
+| KPI | Result |
+|---|---:|
+| 2014 Revenue | $92.31M |
+| 2014 Net Profit | $13.02M |
+| Net Profit Margin | 14.10% |
+| 2013 Revenue | $26.42M |
+| YoY Revenue Growth | +249.46% |
+
+### Technical Implementation
+
+**ETL & Data Modeling (Power Query M & Star Schema)**
+- Cleaned and trimmed text fields, including Month Name.
+- Standardized currency and date data types in Power Query.
+- Modeled a Star Schema linking a dynamic DAX Dim_Date table to Fact_Financials.
+- Implemented chronological Month Number sorting.
+- Configured an active one-to-many single-direction relationship.
+
+**Time Intelligence DAX**
+- Used `SAMEPERIODLASTYEAR` to calculate Prior Year Revenue.
+- Developed dynamic year-over-year revenue calculations.
+- Calculated YoY Revenue Growth %.
+- Developed Net Profit Margin % using `DIVIDE` and `CALCULATE`.
+
+**Advanced Report UX & Interactivity**
+- Implemented a Bookmark Navigator for switching between Table View and Chart View.
+- Created custom bookmarks and selection states.
+- Developed a detailed Segment financial matrix.
+- Built a Discount Band profitability chart.
+- Configured a custom Product Tooltip displaying country-level net profit breakdowns across Canada, USA, Mexico, France, and Germany.
+
+### 📸 Dashboard & Feature Previews
+
+**1. Executive Financial Summary — Table View**
+
+![Executive Financial Summary](./03-financial-variance-analytics/images/03-dashboard-matrix-view.png)
+
+**2. Discount Band Profitability — Chart View**
+
+![Discount Band Profitability](./03-financial-variance-analytics/images/04-dashboard-chart-view.png)
+
+**3. Custom Report Page Tooltip — Product Hover Breakdown**
+
+![Custom Product Tooltip](./03-financial-variance-analytics/images/05-custom-report-tooltip.png)
+
+### 🔍 Key Financial Insights
+
+- **Strong Top-Line Expansion:** Total revenue reached $92.31M in 2014 compared to $26.42M in 2013, representing +249.46% YoY growth.
+- **Profitability:** The dashboard reports a 14.10% net profit margin.
+- **Segment Margin Divergence:** Channel Partners achieved the highest profitability margin at 73.22%, whereas Enterprise generated $15.56M in revenue but posted a negative net margin of -2.70% due to high COGS.
+- **Product Performance:** Paseo leads all product lines in net profit.
+- **Discount Impact:** Low and Medium discount bands generate significantly higher net profit than heavy discounting.
+
+**Detailed Documentation:** [View Financial Variance Analytics Project](./03-financial-variance-analytics/README.md)
+
+---
+
+# 🧠 Skills Demonstrated Across Projects
 
 | Skill Category | Technologies / Techniques |
 |---|---|
@@ -228,10 +266,12 @@ These projects demonstrate practical experience in the following areas:
 | ETL | Power Query M |
 | Data Modeling | Star Schema, Fact & Dimension Tables |
 | DAX | SUM, DIVIDE, DISTINCTCOUNT, CALCULATE, IN, RANKX, ALL |
-| KPI Development | Sales, Profit, Profit Margin, OTD |
+| Time Intelligence | SAMEPERIODLASTYEAR, YoY Analysis |
+| KPI Development | Sales, Profit, Profit Margin, OTD, Revenue Growth |
 | Data Visualization | KPI Cards, Maps, Trend Charts, Conditional Formatting |
-| Interactive Reporting | Slicers, Dynamic Ranking, Drill-Through |
-| Business Analysis | Retail Profitability & Supply Chain Operations |
+| Interactive Reporting | Slicers, Dynamic Ranking, Drill-Through, Bookmarks |
+| Advanced UX | Custom Report Page Tooltips |
+| Business Analysis | Retail, Logistics, Supply Chain & Financial Analytics |
 | Version Control | Git & GitHub |
 
 ---
@@ -243,7 +283,8 @@ powerbi-analytics-portfolio/
 │
 ├── 01-retail-sales-profitability/
 │   ├── README.md
-│   └── dashboard-overview.png
+│   └── images/
+│       └── 01-dashboard-overview.png
 │
 ├── 02-logistics-sla-tracker/
 │   ├── README.md
@@ -254,18 +295,23 @@ powerbi-analytics-portfolio/
 │       ├── 05-dashboard-page2-bottlenecks.png
 │       └── 06-dashboard-page3-drillthrough.png
 │
+├── 03-financial-variance-analytics/
+│   ├── README.md
+│   └── images/
+│       ├── 03-dashboard-matrix-view.png
+│       ├── 04-dashboard-chart-view.png
+│       └── 05-custom-report-tooltip.png
+│
 └── README.md
 ```
 
-*The folder structure above highlights the documented project files and previews.*
+*The structure above highlights the documented files and dashboard previews. Additional project files may exist in the respective folders.*
 
 ---
 
 # 🎯 Portfolio Development Roadmap
 
-This is an evolving portfolio. Additional projects will be added as I continue developing my Business Intelligence and Data Analytics skills.
-
-Future areas of development:
+This is an evolving portfolio. Future areas of development include:
 
 - Advanced DAX and time intelligence.
 - SQL integration with Power BI.
@@ -294,5 +340,3 @@ My focus is on building complete analytics solutions that transform raw business
 ---
 
 ⭐ If you find these projects useful, feel free to explore the individual project folders and their documentation.
-# Executive Financial Performance & Time Intelligence Dashboard (Power BI)
-

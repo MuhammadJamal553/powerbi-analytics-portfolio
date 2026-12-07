@@ -26,7 +26,7 @@ The project uses the Superstore dataset to demonstrate how transactional retail 
 
 ## 📸 Dashboard Preview
 
-![Retail Sales & Profitability Dashboard](dashboard-overview.png)
+![Retail Sales & Profitability Dashboard](images/01-dashboard-overview.png)
 
 ## 🛠️ Technical Implementation
 

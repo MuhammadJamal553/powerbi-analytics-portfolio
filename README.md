@@ -40,7 +40,7 @@ An interactive dashboard analyzing multi-year retail sales, profit margins, cust
 
 [View Project Documentation →](./01-retail-sales-profitability/README.md)
 
-![Retail Dashboard](./01-retail-sales-profitability/images/dashboard-overview.png)
+![Retail Dashboard](./01-retail-sales-profitability/images/01-dashboard-overview.png)
 
 ---
 
